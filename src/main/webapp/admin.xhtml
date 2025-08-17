@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Admin Dashboard</title>
+    <style>
+        /* Add your styles here */
+    </style>
+</h:head>
+<h:body>
+    <h:form>
+        <h:panelGroup rendered="#{not empty adminLoginBean.username}">
+            <h1>Welcome, Admin</h1>
+            <h:commandButton value="Logout" action="#{adminLoginBean.logout}" />
+
+            <!-- Add admin functionalities here -->
+            <h:panelGroup>
+                <h:outputText value="Manage Rooms and Bookings here." />
+                <!-- Add room and booking management components here -->
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{empty adminLoginBean.username}">
+            <h:outputText value="You are not logged in. Please log in first." />
+            <h:link value="Go to Login" outcome="signin" />
+        </h:panelGroup>
+    </h:form>
+</h:body>
+</html>

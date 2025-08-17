@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Room Gallery</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .rooms-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .room-card {
+            flex: 1 1 calc(50% - 20px);
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .room-card img {
+            width: 100%;
+            height: auto;
+        }
+        .room-details {
+            padding: 15px;
+        }
+        .room-details h2 {
+            margin: 0 0 10px;
+            font-size: 20px;
+        }
+        .room-details p {
+            margin: 0 0 5px;
+            font-size: 16px;
+            color: #333;
+        }
+        .room-details span {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h1 class="text-center mb-4">Room Gallery</h1>
+        <h:form>
+            <h:panelGroup>
+                <div class="rooms-grid">
+                    <ui:repeat value="#{roomBean.rooms}" var="room">
+                        <div class="room-card">
+                            <a href="roomDetails.xhtml?roomName=#{room.name}">
+                                <img src="#{room.imageUrl}" alt="Room Image" />
+                            </a>
+                            <div class="room-details">
+                                <h2>#{room.name}</h2>
+                                <p>Price: <span>#{room.price}</span></p>
+                                <p>Description: #{room.description}</p>
+                            </div>
+                        </div>
+                    </ui:repeat>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</h:body>
+</html>

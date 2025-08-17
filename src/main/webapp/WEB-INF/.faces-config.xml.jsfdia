@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PROCESS model-entity="JSFProcess">
+ <PROCESS-ITEM NAME="rules:#roomDetails.xhtml" PATH="/roomDetails.xhtml"
+  SHAPE="32,17,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#roomDetails.xhtml:0" NAME="item"
+   PATH="/roomDetails.xhtml" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="bookRoom::#bookRoom.xhtml" NAME="output"
+    PATH="/bookRoom.xhtml" TARGET="rules:#bookRoom.xhtml"
+    TITLE="bookRoom" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#bookRoom.xhtml" PATH="/bookRoom.xhtml"
+  SHAPE="240,33,0,0" model-entity="JSFProcessGroup"/>
+</PROCESS>
